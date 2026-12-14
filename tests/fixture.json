@@ -1,0 +1,55 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "BTC"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/crypto_market": {
+      "assets": [
+        {
+          "symbol": "BTC",
+          "domestic": [
+            {
+              "market": "upbit",
+              "price_krw": 132450000,
+              "change_percent_24h": 1.24
+            }
+          ],
+          "global": [
+            {
+              "market": "binance",
+              "price_usdt": 95120.4
+            }
+          ],
+          "premium_percent": 0.52
+        }
+      ],
+      "cost": 30
+    }
+  },
+  "expect": {
+    "심볼": "BTC",
+    "국내가(원)": "132,450,000",
+    "프리미엄": "0.52%"
+  },
+  "expectedRows": [
+    {
+      "입력값": "BTC",
+      "심볼": "BTC",
+      "국내가(원)": "132,450,000",
+      "24h 변동": "1.24%",
+      "해외가(USDT)": "95,120.4",
+      "프리미엄": "0.52%",
+      "처리상태": "완료",
+      "플래그": ""
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/crypto_market"
+  ],
+  "expectedFirstParams": {
+    "symbols": "BTC"
+  }
+}

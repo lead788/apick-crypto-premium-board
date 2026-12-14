@@ -1,0 +1,74 @@
+{
+  "id": "apick-crypto-premium-board",
+  "bin": "crypto-premium-board",
+  "title": "가상자산 국내외 가격·프리미엄 보드",
+  "description": "심볼 목록의 국내 거래소 가격·24시간 변동·해외 가격·프리미엄(%)을 보드로 만듭니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "symbols"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/crypto_market",
+      "params": {
+        "symbols": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "심볼",
+      "path": [
+        "symbol"
+      ]
+    },
+    {
+      "name": "국내가(원)",
+      "path": [
+        "domestic.0.price_krw"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "24h 변동",
+      "path": [
+        "domestic.0.change_percent_24h"
+      ],
+      "fmt": "pct"
+    },
+    {
+      "name": "해외가(USDT)",
+      "path": [
+        "global.0.price_usdt"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "프리미엄",
+      "path": [
+        "premium_percent"
+      ],
+      "fmt": "pct"
+    }
+  ],
+  "rows": {
+    "path": [
+      "assets"
+    ]
+  },
+  "flags": [
+    {
+      "label": "프리미엄 3% 이상",
+      "when": [
+        {
+          "col": "프리미엄",
+          "op": "ge",
+          "value": 3
+        }
+      ]
+    }
+  ]
+}
